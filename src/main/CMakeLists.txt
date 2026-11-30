@@ -15,16 +15,16 @@ SET(LIBRARY_NAME keyplecardcalypsocpplib)
 
 SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DKEYPLECARDCALYPSO_EXPORT")
 
-# Include deps
-INCLUDE("CMakeLists.txt.keyple-card-calypso-crypto-legacysam")
-INCLUDE("CMakeLists.txt.keyple-common")
-INCLUDE("CMakeLists.txt.keyple-util")
-INCLUDE("CMakeLists.txt.keypop-card")
-INCLUDE("CMakeLists.txt.keypop-reader")
-INCLUDE("CMakeLists.txt.keypop-calypso-card")
-INCLUDE("CMakeLists.txt.keypop-calypso-crypto-asymmetric")
-INCLUDE("CMakeLists.txt.keypop-calypso-crypto-legacysam")
-INCLUDE("CMakeLists.txt.keypop-calypso-crypto-symmetric")
+# Dependencies are supplied by Conan (requires) via CMakeDeps
+FIND_PACKAGE(keyple-card-calypso-crypto-legacysam-cpp-lib REQUIRED CONFIG)
+FIND_PACKAGE(keyple-common-cpp-api REQUIRED CONFIG)
+FIND_PACKAGE(keyple-util-cpp-lib REQUIRED CONFIG)
+FIND_PACKAGE(keypop-card-cpp-api REQUIRED CONFIG)
+FIND_PACKAGE(keypop-reader-cpp-api REQUIRED CONFIG)
+FIND_PACKAGE(keypop-calypso-card-cpp-api REQUIRED CONFIG)
+FIND_PACKAGE(keypop-calypso-crypto-asymmetric-cpp-api REQUIRED CONFIG)
+FIND_PACKAGE(keypop-calypso-crypto-legacysam-cpp-api REQUIRED CONFIG)
+FIND_PACKAGE(keypop-calypso-crypto-symmetric-cpp-api REQUIRED CONFIG)
 
 ADD_LIBRARY(
 
@@ -129,4 +129,20 @@ ADD_LIBRARY(
     ALIAS
 
     ${LIBRARY_NAME}
+)
+
+INSTALL(
+
+    TARGETS ${LIBRARY_NAME}
+
+    LIBRARY DESTINATION lib
+    ARCHIVE DESTINATION lib
+    RUNTIME DESTINATION bin
+)
+
+INSTALL(
+
+    DIRECTORY ${PROJECT_SOURCE_DIR}/include/
+
+    DESTINATION include
 )

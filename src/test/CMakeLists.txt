@@ -44,9 +44,10 @@ TARGET_INCLUDE_DIRECTORIES(
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
-# Add Google Test
-SET(GOOGLETEST_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
-INCLUDE("CMakeLists.txt.googletest")
+# GTest/GMock are supplied by Conan (test_requires) via CMakeDeps
+FIND_PACKAGE(GTest REQUIRED CONFIG)
+FIND_PACKAGE(keyple-util-cpp-lib REQUIRED CONFIG)
+FIND_PACKAGE(keyple-service-cpp-lib REQUIRED CONFIG)
 
 TARGET_LINK_LIBRARIES(
 
@@ -54,8 +55,10 @@ TARGET_LINK_LIBRARIES(
 
     PRIVATE
 
-    gtest
-    gmock
+    GTest::gtest
+    GTest::gmock
 
     Keyple::Card::Calypso
+    Keyple::Util
+    Keyple::Service
 )

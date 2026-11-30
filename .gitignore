@@ -38,5 +38,8 @@ out
 # IDE files
 CMakeSettings.json
 
+# Conan
+CMakeUserPresets.json
+
 # OS files
 */.DS_Store
